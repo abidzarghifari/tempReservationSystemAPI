@@ -1,2 +1,2 @@
 # ReservationSystemAPI
-sistem reservasi dengan integrasi payment gateway
+sistem reservasi API dengan integrasi payment gateway
