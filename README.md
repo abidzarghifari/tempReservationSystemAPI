@@ -33,7 +33,7 @@ Ikuti langkah-langkah berikut untuk memasang proyek ini di lingkungan lokal Anda
 ### 1. Clone Repositori
 
 ```bash
-git clone [https://github.com/username/nama-repositori.git](https://github.com/username/nama-repositori.git)
+git clone https://github.com/abidzarghifari/tempReservationSystemAPI.git
 cd nama-repositori
 ```
 
@@ -54,7 +54,7 @@ MIDTRANS_CLIENT_KEY=your-midtrans-client-key
 MIDTRANS_IS_PRODUCTION=false
 FRONTEND_URL=http://localhost:3000
 
-
+(contoh)
 
 ### 4. Application Key:
 
