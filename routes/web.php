@@ -1,3 +1,3 @@
 <?php
 
-//require __DIR__.'/authweb.php';
+require __DIR__.'/auth.php';

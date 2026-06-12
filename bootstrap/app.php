@@ -11,24 +11,18 @@ return Application::configure(basePath: dirname(__DIR__))
     
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
-        api: __DIR__.'/../routes/api.php',
-        commands: __DIR__.'/../routes/console.php',
+        //api: __DIR__.'/../routes/api.php',
+        commands: __DIR__.'/../routes/console.php',//mendaftarkan command di terminal
         health: '/up',
         using: function (Router $router) {
-        $router->middleware('spa')       // 1. Terapkan grup middleware 'spa'
-               ->prefix('web')           // 2. Beri prefix (Contoh: /app)
-               ->name('app.')           // 3. (Opsional) Beri nama rute
-               ->group(base_path('routes/spa.php')); // 4. Muat file Anda
+        $router->middleware('spa')       // Menerapkan grup middleware 'spa'
+               ->prefix('web')           // dengan prefix (Contoh: /web)
+               ->name('app.')         
+               ->group(base_path('routes/spa.php')); //memuat file routes
         }
     )
+    
     ->withMiddleware(function (Middleware $middleware): void {
-        //$middleware->api(append: [
-        //    \Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::class,
-        //]);
-        //$middleware->statefulApi();
-        //$middleware->web(append: [
-        //    \Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::class,
-        //]);
 
         $middleware->alias([
             'abilities' => CheckAbilities::class,
