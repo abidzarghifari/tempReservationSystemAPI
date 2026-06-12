@@ -78,6 +78,12 @@ Route::middleware('auth:admin')->group(function () {
     Route::patch('/updatereservation/{id}', [ReservationController::class, 'UpdateReservation'])->name('updatereservation');//tested
 });
 
+//ischexkin fitur
+Route::middleware('auth:guest')->group(function () {
+    Route::patch('/updateIsCheckedIn/{id}', [ReservationController::class, 'UpdateIsCheckinStatus'])->name('UpdateIsCheckinStatus');
+    Route::patch('/updateIsCompletedStatus/{id}', [ReservationController::class, 'UpdateIsCompletedStatus'])->name('UpdateIsCompletedStatus');
+});
+
 //Endpoint GuestManagement
 Route::middleware('auth:admin')->group(function () {
     Route::get('/getallguests', [GuestController::class, 'GetAllGuests'])->name('getallguests');//tested

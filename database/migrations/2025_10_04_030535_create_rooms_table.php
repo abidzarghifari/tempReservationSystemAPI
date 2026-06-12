@@ -17,6 +17,9 @@ return new class extends Migration
             $table->foreignId('type_id')->constrained('room_types')->onDelete('cascade');
             $table->integer('number');
             $table->timestamps();
+
+            //cek status ke-isi-an
+            $table->boolean('is_fill')->default(false);
         });
     }
 

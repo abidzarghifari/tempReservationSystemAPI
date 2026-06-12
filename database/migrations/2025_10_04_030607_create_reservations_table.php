@@ -68,6 +68,11 @@ return new class extends Migration
             $table->string('payment_channel')->nullable();
             $table->timestamp('paid_at')->nullable();
 
+
+            //check status checkin user
+            $table->boolean('is_checked_in')->default(false);
+            $table->boolean('is_completed')->default(false);
+            
             $table->timestamps();
         });
     }

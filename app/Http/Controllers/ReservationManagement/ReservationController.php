@@ -291,4 +291,95 @@ class ReservationController extends Controller
             return response()->json($errorData, 500);
         }
     }
+
+    
+    public function UpdateIsCheckinStatus(Request $request, String $id){
+        try {     
+            //update checkin status hanya bisa dilakukan jika isCheckin masih false
+            // 1. Cari data atau lempar 404 jika tidak ketemu
+            $reservation = Reservation::findOrFail($id);
+
+            //  Cek jika sudah checkin
+            if ($reservation->is_checked_in) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Guest is already checked in.'
+                ], 400); // 400 Bad Request
+            }
+
+            $reservation->update(['is_checked_in' => true]);
+            
+            //update field is_fill di model Room dimana id nya sama dengan $reservation->room_id
+            $room = Room::find($reservation->room_id);
+            if ($room) {
+                $room->update(['is_fill' => true]);
+            }
+
+            return response()->json([
+                'succes' => true,
+                'message' => 'reservation success to update.',
+                'data' => $reservation,
+            ], 200);
+
+        } catch (\Throwable $th) {
+            //throw $th;
+            Log::error('failed to update is Checkin Status: ' . $th->getMessage());
+            
+            $errorData = [
+                'message' => 'Failed to update is Checkin Status due to a server error.'
+            ];
+
+            if (app()->environment('local')) {
+                $errorData['error'] = $th->getMessage();
+            }
+
+            // 5. Kembalikan respons error jika database gagal.
+            return response()->json($errorData, 500);
+        }
+    }
+
+    public function UpdateIsCompletedStatus(Request $request, String $id){
+        try {     
+            //update checkin status hanya bisa dilakukan jika isCompleted masih false
+            // 1. Cari data atau lempar 404 jika tidak ketemu
+            $reservation = Reservation::findOrFail($id);
+
+            //  Cek jika sudah checkout
+            if ($reservation->is_completed) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Guest is already check_out.'
+                ], 400); // 400 Bad Request
+            }
+
+            $reservation->update(['is_completed' => true]);
+
+            $room = Room::find($reservation->room_id);
+            if ($room) {
+                $room->update(['is_fill' => false]);
+            }
+
+            return response()->json([
+                'succes' => true,
+                'message' => 'reservation success to update.',
+                'data' => $reservation,
+            ], 200);
+
+        } catch (\Throwable $th) {
+            //throw $th;
+            Log::error('failed to update is Checkin Status: ' . $th->getMessage());
+            
+            $errorData = [
+                'message' => 'Failed to update is Checkin Status due to a server error.'
+            ];
+
+            if (app()->environment('local')) {
+                $errorData['error'] = $th->getMessage();
+            }
+
+            // 5. Kembalikan respons error jika database gagal.
+            return response()->json($errorData, 500);
+        }
+    }
+
 }

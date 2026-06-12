@@ -113,6 +113,12 @@ class ReportController extends Controller
 					->where('checkin_date', '<=', now()) // Sudah checkin
 					->where('checkout_date', '>', now()); // Belum checkout
 			}])
+			
+			->withCount(['reservations as current_month_bookings' => function ($query) {
+				$query->where('status', 'PAID')
+					->whereMonth('checkin_date', now()->month)
+					->whereYear('checkin_date', now()->year);
+			}])
 			->get();
 
             return response()->json([

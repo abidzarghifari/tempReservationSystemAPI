@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Room extends Model
 {
-    protected $fillable = ['name','type_id', 'number',];
+    protected $fillable = ['name','type_id', 'number','is_fill'];
 
     public function reservations(): HasMany
     {
