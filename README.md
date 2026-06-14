@@ -88,3 +88,8 @@ Nyalakan server lokal Laravel Anda dengan perintah:
 php artisan serve
 ```
 
+
+## Aplication Endpoint
+
+![Ilustrasi](https://Untitled-2025-09-26-1920.png)
+
